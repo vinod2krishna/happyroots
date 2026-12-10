@@ -41,12 +41,10 @@
 .hero__base .lead { margin-bottom: var(--space-lg); }
 
 /* terrariums: split 5 and 7 */
-.terr__text { grid-column: 1 / span 5; align-self: center; }
+.terr__text { grid-column: 1 / span 7; }
 .terr__text .lead { margin-top: var(--space-lg); }
-.terr__proof { grid-column: 7 / span 6; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-md); }
-.terr__proof { grid-template-rows: auto auto; }
-.terr__proof .photo--lead { grid-row: 1 / span 2; aspect-ratio: 4 / 5; }
-.terr__proof .photo--sm { min-height: 0; height: 100%; }
+.terr__proof { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
+.terr__proof .photo { aspect-ratio: 4 / 5; }
 .facts { margin: var(--space-xl) 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
 .facts > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--space-md); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .facts dt { font-weight: 500; }
@@ -121,13 +119,14 @@
   .guide__pane { display: none; }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
   .places__head { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
-  .terr__proof .photo--sm { aspect-ratio: 4 / 3; height: auto; }
+
   .guide__row { grid-template-columns: minmax(0, 1fr) 72px; align-items: center; }
   .guide__row .label { grid-column: 1; grid-row: 2; }
   .guide__thumb { display: block; grid-column: 2; grid-row: 1 / span 2; width: 72px; aspect-ratio: 1; margin: 0; }
   .guide__ask { display: none; }
 }
 @media (max-width: 40rem) {
+  .terr__proof { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
   .nav .container { gap: var(--space-sm); }
   .nav .btn { padding: 0 var(--space-md); }
   .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
