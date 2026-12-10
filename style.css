@@ -44,12 +44,21 @@
 .terr__text { grid-column: 1 / span 5; align-self: center; }
 .terr__text .lead { margin-top: var(--space-lg); }
 .terr__proof { grid-column: 7 / span 6; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-md); }
-.terr__proof .photo--lead { grid-column: 1 / -1; aspect-ratio: 5 / 4; }
-.terr__proof .photo--sm { aspect-ratio: 4 / 3; }
+.terr__proof { grid-template-rows: auto auto; }
+.terr__proof .photo--lead { grid-row: 1 / span 2; aspect-ratio: 3 / 4; }
+.terr__proof .photo--sm { min-height: 0; height: 100%; }
 .facts { margin: var(--space-xl) 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
 .facts > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--space-md); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .facts dt { font-weight: 500; }
 .facts dd { margin: 0; color: var(--color-ink-2); }
+
+/* places: grid of four */
+.places__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
+.places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.places .photo { aspect-ratio: 3 / 4; }
+.places h3 { margin-top: var(--space-md); }
+#plants { padding-top: var(--section-gap-s); }
+.band--close { margin-top: var(--section-gap); }
 
 /* plants: the field guide */
 .guide__head { grid-column: 1 / span 7; margin-bottom: var(--space-2xl); }
@@ -110,6 +119,9 @@
   .terr__text, .terr__proof, .guide__head, .guide__list, .care__text, .care__proof, .about__text, .about__proof, .close__text, .close__proof { grid-column: 1 / -1; }
   .terr__proof, .care__proof, .about__proof, .close__proof { margin-top: var(--space-xl); }
   .guide__pane { display: none; }
+  .places { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
+  .places__head { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+  .terr__proof .photo--sm { aspect-ratio: 4 / 3; height: auto; }
   .guide__row { grid-template-columns: minmax(0, 1fr) 72px; align-items: center; }
   .guide__row .label { grid-column: 1; grid-row: 2; }
   .guide__thumb { display: block; grid-column: 2; grid-row: 1 / span 2; width: 72px; aspect-ratio: 1; margin: 0; }
